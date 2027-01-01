@@ -43,7 +43,15 @@ jobs:
           
 
       - name: Build APK
-        run: gradle assembleDebug --stacktrace --info
+        run: |
+  set +e
+  gradle assembleDebug --stacktrace --console=plain > build.log 2>&1
+  RESULT=$?
+
+  echo "===== BUILD ERROR SUMMARY ====="
+  grep -n -A 8 -B 5 -E "What went wrong:|Execution failed for task|Manifest merger failed|error:|AAPT:" build.log || tail -n 100 build.log
+
+  exit $RESULT
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
