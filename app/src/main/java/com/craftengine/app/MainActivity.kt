@@ -7,17 +7,20 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
+import android.view.View
 import android.widget.*
 
 class MainActivity : Activity() {
 
-    private val blue = Color.rgb(35, 105, 220)
-    private val darkBlue = Color.rgb(20, 55, 110)
-    private val backgroundColor = Color.rgb(242, 246, 253)
+    private val navy = Color.rgb(20, 39, 70)
+    private val blue = Color.rgb(42, 105, 190)
+    private val paleBlue = Color.rgb(239, 245, 253)
+    private val backgroundColor = Color.rgb(247, 249, 252)
     private val white = Color.WHITE
-    private val muted = Color.rgb(120, 130, 150)
-    private val green = Color.rgb(35, 170, 110)
-    private val red = Color.rgb(220, 75, 75)
+    private val textDark = Color.rgb(35, 48, 68)
+    private val muted = Color.rgb(119, 132, 151)
+    private val green = Color.rgb(35, 145, 105)
+    private val red = Color.rgb(190,  seventy, 70)
 
     private val prefs by lazy {
         getSharedPreferences("craft_settings", MODE_PRIVATE)
@@ -36,117 +39,140 @@ class MainActivity : Activity() {
     // ================= LOGIN =================
 
     private fun showLogin() {
-        window.statusBarColor = blue
+        window.statusBarColor = navy
         window.navigationBarColor = white
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setPadding(24, 25, 24, 25)
+            setPadding(25, 25, 25, 25)
             setBackgroundColor(backgroundColor)
         }
 
         root.addView(TextView(this).apply {
             text = "CRAFT ENGINE"
-            textSize = 30f
-            setTextColor(blue)
+            textSize = 29f
+            setTextColor(navy)
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
         })
 
         root.addView(label(
             "TRADING MANAGEMENT SYSTEM",
-            11f, muted, true
+            10f, muted, true
         ).apply {
             gravity = Gravity.CENTER
         })
 
-        space(root, 30)
+        space(root, 35)
 
-        val box = card()
+        val loginCard = card()
 
-        box.addView(label(
+        loginCard.addView(label(
             "Welcome Back",
-            24f, darkBlue, true
+            24f, textDark, true
         ))
 
-        box.addView(label(
-            "Login menggunakan akun Telegram Anda",
+        loginCard.addView(label(
+            "Masuk menggunakan akun Telegram Anda",
             13f, muted, false
         ))
 
-        space(box, 20)
+        space(loginCard, 22)
 
-        box.addView(label("TELEGRAM ID", 12f, blue, true))
+        loginCard.addView(label(
+            "TELEGRAM ID",
+            11f, navy, true
+        ))
 
         val telegramId = EditText(this).apply {
             hint = "Masukkan Telegram ID"
             textSize = 14f
             inputType = 2
+            setSingleLine(true)
+            setTextColor(textDark)
+            setHintTextColor(muted)
             setPadding(14, 10, 14, 10)
-            background = rounded(backgroundColor, 10)
+            background = rounded(paleBlue, 10)
         }
 
-        box.addView(telegramId, fullHeight(52))
-        space(box, 14)
+        loginCard.addView(telegramId, fullHeight(52))
+        space(loginCard, 15)
 
-        box.addView(label(
+        loginCard.addView(label(
             "VERIFICATION CODE",
-            12f, blue, true
+            11f, navy, true
         ))
 
-        val code = EditText(this).apply {
-            hint = "Masukkan kode Telegram"
+        val verificationCode = EditText(this).apply {
+            hint = "Masukkan kode dari bot Telegram"
             textSize = 14f
             inputType = 2
+            setSingleLine(true)
+            setTextColor(textDark)
+            setHintTextColor(muted)
             setPadding(14, 10, 14, 10)
-            background = rounded(backgroundColor, 10)
+            background = rounded(paleBlue, 10)
         }
 
-        box.addView(code, fullHeight(52))
-        space(box, 18)
+        loginCard.addView(
+            verificationCode,
+            fullHeight(52)
+        )
+
+        space(loginCard, 20)
 
         val requestButton = Button(this).apply {
             text = "KIRIM KODE VERIFIKASI"
+            isAllCaps = false
+            textSize = 14f
             setTextColor(white)
-            background = rounded(blue, 12)
+            background = rounded(blue, 10)
 
             setOnClickListener {
                 if (telegramId.text.isBlank()) {
-                    toast("Masukkan Telegram ID")
+                    toast("Masukkan Telegram ID terlebih dahulu")
                 } else {
                     toast("API pengiriman OTP belum dihubungkan")
                 }
             }
         }
 
-        box.addView(requestButton, fullHeight(50))
-        space(box, 10)
+        loginCard.addView(
+            requestButton,
+            fullHeight(50)
+        )
+
+        space(loginCard, 10)
 
         val loginButton = Button(this).apply {
             text = "VERIFIKASI & LOGIN"
+            isAllCaps = false
+            textSize = 14f
             setTextColor(blue)
-            background = rounded(
-                Color.rgb(225, 237, 255), 12
-            )
+            background = rounded(paleBlue, 10)
 
             setOnClickListener {
                 if (telegramId.text.isBlank() ||
-                    code.text.isBlank()
+                    verificationCode.text.isBlank()
                 ) {
-                    toast("Lengkapi data login")
+                    toast("Lengkapi Telegram ID dan kode")
                 } else {
-                    toast("API login belum dihubungkan")
+                    toast("API verifikasi login belum dihubungkan")
                 }
             }
         }
 
-        box.addView(loginButton, fullHeight(50))
-        space(box, 12)
+        loginCard.addView(
+            loginButton,
+            fullHeight(50)
+        )
 
-        val preview = TextView(this).apply {
+        space(loginCard, 12)
+
+        loginCard.addView(TextView(this).apply {
             text = "Pratinjau Dashboard"
-            textSize = 13f
+            textSize = 12f
             gravity = Gravity.CENTER
             setTextColor(blue)
             setPadding(0, 10, 0, 10)
@@ -154,16 +180,14 @@ class MainActivity : Activity() {
             setOnClickListener {
                 showDashboard()
             }
-        }
+        })
 
-        box.addView(preview)
+        root.addView(loginCard, fullHeight(-2))
 
-        root.addView(box, fullHeight(-2))
-
-        space(root, 22)
+        space(root, 25)
 
         root.addView(label(
-            "SECURE ACCESS • CRAFT TRADER COMMUNITY",
+            "SECURE ACCESS  •  CRAFT TRADER COMMUNITY",
             10f, muted, false
         ).apply {
             gravity = Gravity.CENTER
@@ -175,7 +199,7 @@ class MainActivity : Activity() {
     // ================= DASHBOARD =================
 
     private fun showDashboard() {
-        window.statusBarColor = blue
+        window.statusBarColor = navy
         window.navigationBarColor = white
 
         val root = LinearLayout(this).apply {
@@ -187,106 +211,135 @@ class MainActivity : Activity() {
 
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(18, 20, 18, 20)
+            setPadding(18, 20, 18, 25)
         }
 
-        val header = card()
+        // HEADER
 
-        header.setBackgroundColor(blue)
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(16, 15, 16, 15)
+            background = rounded(navy, 14)
+        }
 
-        header.addView(label(
+        val logo = ImageView(this).apply {
+            setImageResource(R.mipmap.ic_launcher)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+        }
+
+        header.addView(logo, LinearLayout.LayoutParams(52, 52))
+
+        val headerText = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(12, 0, 0, 0)
+        }
+
+        headerText.addView(label(
             "CRAFT ENGINE",
-            25f, white, true
+            19f, white, true
         ))
 
-        header.addView(label(
+        headerText.addView(label(
             "TRADING MANAGEMENT SYSTEM",
-            10f, white, true
+            9f, Color.rgb(205, 218, 237), true
         ))
+
+        header.addView(headerText)
 
         content.addView(header)
-        space(content, 18)
+        space(content, 22)
 
         content.addView(label(
-            "TRADING OVERVIEW",
-            16f, darkBlue, true
+            "Trading Overview",
+            19f, textDark, true
         ))
 
-        space(content, 10)
+        content.addView(label(
+            "Ringkasan informasi akun trading",
+            12f, muted, false
+        ))
 
-        val stats = LinearLayout(this).apply {
+        space(content, 13)
+
+        val statsTop = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
         }
 
-        stats.addView(statCard(
+        statsTop.addView(statCard(
             "ACCOUNT BALANCE", "$0.00"
         ), weight())
 
-        stats.addView(spaceView(10),
+        statsTop.addView(spaceView(10),
             LinearLayout.LayoutParams(10, 1))
 
-        stats.addView(statCard(
+        statsTop.addView(statCard(
             "TOTAL PROFIT", "$0.00"
         ), weight())
 
-        content.addView(stats)
-        space(content, 14)
+        content.addView(statsTop)
+        space(content, 10)
 
-        val secondStats = LinearLayout(this).apply {
+        val statsBottom = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
         }
 
-        secondStats.addView(statCard(
+        statsBottom.addView(statCard(
             "EQUITY", "$0.00"
         ), weight())
 
-        secondStats.addView(spaceView(10),
+        statsBottom.addView(spaceView(10),
             LinearLayout.LayoutParams(10, 1))
 
-        secondStats.addView(statCard(
+        statsBottom.addView(statCard(
             "TODAY PROFIT", "$0.00"
         ), weight())
 
-        content.addView(secondStats)
-        space(content, 16)
+        content.addView(statsBottom)
 
-        // BAGIAN DAILY PROFIT DAN EA CONTROL
-        // DILANJUTKAN DI BAGIAN 2
+        space(content, 20)
+
+        // BAGIAN SELANJUTNYA ADA DI BAGIAN 2
         // ================= DAILY PROFIT =================
 
         val dailyCard = card()
 
         dailyCard.addView(label(
-            "DAILY PROFIT MANAGEMENT",
-            15f, darkBlue, true
+            "Daily Profit Management",
+            16f, textDark, true
         ))
 
-        space(dailyCard, 8)
+        dailyCard.addView(label(
+            "Pantau pencapaian target profit harian",
+            12f, muted, false
+        ))
+
+        space(dailyCard, 12)
 
         dailyCard.addView(label(
             "PROFIT HARI INI",
-            11f, muted, true
+            10f, muted, true
         ))
 
         dailyCard.addView(label(
             "$0.00",
-            27f, green, true
+            28f, green, true
         ))
 
-        space(dailyCard, 8)
+        space(dailyCard, 10)
 
         dailyCard.addView(label(
             "TARGET DAILY PROFIT",
-            11f, muted, true
+            10f, muted, true
         ))
 
         val targetInput = EditText(this).apply {
             hint = "Contoh: 5.00"
             textSize = 15f
             inputType = 8194
-            setTextColor(darkBlue)
+            setTextColor(textDark)
             setPadding(13, 10, 13, 10)
-            background = rounded(backgroundColor, 10)
+            background = rounded(paleBlue, 10)
             setText(prefs.getString("daily_target", "5.00"))
         }
 
@@ -294,7 +347,8 @@ class MainActivity : Activity() {
         space(dailyCard, 10)
 
         val saveTarget = Button(this).apply {
-            text = "SIMPAN TARGET"
+            text = "Simpan Target"
+            isAllCaps = false
             setTextColor(white)
             background = rounded(blue, 10)
 
@@ -302,14 +356,12 @@ class MainActivity : Activity() {
                 val target = targetInput.text.toString()
                     .toDoubleOrNull()
 
-                if (target == null || target <= 0) {
-                    toast("Target tidak valid")
+                if (target == null || !target.isFinite() || target <= 0) {
+                    toast("Masukkan target yang valid")
                 } else {
                     prefs.edit()
-                        .putString(
-                            "daily_target",
-                            target.toString()
-                        ).apply()
+                        .putString("daily_target", target.toString())
+                        .apply()
 
                     toast("Target berhasil disimpan")
                 }
@@ -318,7 +370,7 @@ class MainActivity : Activity() {
 
         dailyCard.addView(saveTarget, fullHeight(46))
 
-        space(dailyCard, 10)
+        space(dailyCard, 12)
 
         dailyCard.addView(label(
             "SISA TARGET: Menunggu data MT5",
@@ -331,43 +383,45 @@ class MainActivity : Activity() {
         ))
 
         content.addView(dailyCard)
-        space(content, 16)
+        space(content, 15)
 
         // ================= EA CONTROL =================
 
         val eaCard = card()
 
         eaCard.addView(label(
-            "EA CONTROL",
-            16f, darkBlue, true
+            "EA Control",
+            16f, textDark, true
         ))
 
-        space(eaCard, 8)
+        eaCard.addView(label(
+            "Kelola status Expert Advisor",
+            12f, muted, false
+        ))
 
-        val eaStatus = TextView(this).apply {
-            textSize = 15f
-            typeface = Typeface.DEFAULT_BOLD
-            setPadding(0, 8, 0, 8)
-        }
+        space(eaCard, 10)
+
+        val eaStatus = label(
+            "", 14f, green, true
+        )
 
         fun updateEaStatus() {
             if (eaEnabled) {
-                eaStatus.text = "● EA STATUS: ON"
+                eaStatus.text = "STATUS: ON"
                 eaStatus.setTextColor(green)
             } else {
-                eaStatus.text = "● EA STATUS: OFF"
+                eaStatus.text = "STATUS: OFF"
                 eaStatus.setTextColor(red)
             }
         }
 
         updateEaStatus()
-
         eaCard.addView(eaStatus)
 
         val eaSwitch = Switch(this).apply {
             text = "Aktifkan Expert Advisor"
             textSize = 14f
-            setTextColor(darkBlue)
+            setTextColor(textDark)
             isChecked = eaEnabled
 
             setOnCheckedChangeListener { _, checked ->
@@ -381,48 +435,53 @@ class MainActivity : Activity() {
 
                 toast(
                     if (checked)
-                        "EA diaktifkan di pengaturan aplikasi"
+                        "Status EA disimpan: ON"
                     else
-                        "EA dinonaktifkan di pengaturan aplikasi"
+                        "Status EA disimpan: OFF"
                 )
             }
         }
 
         eaCard.addView(eaSwitch)
-        
-        space(eaCard, 6)
+
+        space(eaCard, 8)
 
         eaCard.addView(label(
-            "Kontrol ini masih tersimpan secara lokal. Perintah ke EA MT5 akan diaktifkan setelah integrasi server.",
+            "Kontrol ini masih lokal dan belum mengirim perintah ke EA MT5.",
             11f, muted, false
         ))
 
         content.addView(eaCard)
-        space(content, 16)
+        space(content, 15)
 
         // ================= LOT SETTINGS =================
 
         val lotCard = card()
 
         lotCard.addView(label(
-            "LOT SETTINGS",
-            16f, darkBlue, true
+            "Lot Settings",
+            16f, textDark, true
         ))
 
-        space(lotCard, 8)
+        lotCard.addView(label(
+            "Atur ukuran lot untuk Expert Advisor",
+            12f, muted, false
+        ))
+
+        space(lotCard, 12)
 
         lotCard.addView(label(
             "UKURAN LOT",
-            11f, muted, true
+            10f, muted, true
         ))
 
         val lotInput = EditText(this).apply {
             hint = "Contoh: 0.01"
-            textSize = 16f
+            textSize = 15f
             inputType = 8194
-            setTextColor(darkBlue)
+            setTextColor(textDark)
             setPadding(13, 10, 13, 10)
-            background = rounded(backgroundColor, 10)
+            background = rounded(paleBlue, 10)
             setText(prefs.getString("ea_lot", "0.01"))
         }
 
@@ -430,7 +489,8 @@ class MainActivity : Activity() {
         space(lotCard, 10)
 
         val saveLot = Button(this).apply {
-            text = "SIMPAN LOT"
+            text = "Simpan Pengaturan Lot"
+            isAllCaps = false
             setTextColor(white)
             background = rounded(blue, 10)
 
@@ -439,13 +499,13 @@ class MainActivity : Activity() {
                     .toDoubleOrNull()
 
                 if (lot == null || !lot.isFinite() || lot <= 0) {
-                    toast("Masukkan ukuran lot yang valid")
+                    toast("Ukuran lot tidak valid")
                 } else {
                     prefs.edit()
                         .putString("ea_lot", lot.toString())
                         .apply()
 
-                    toast("Pengaturan lot tersimpan")
+                    toast("Pengaturan lot berhasil disimpan")
                 }
             }
         }
@@ -455,49 +515,56 @@ class MainActivity : Activity() {
         space(lotCard, 8)
 
         lotCard.addView(label(
-            "Perubahan lot saat ini hanya tersimpan di aplikasi, belum dikirim ke EA MT5.",
+            "Pengaturan ini tersimpan di perangkat. Sinkronisasi ke MT5 akan dibuat pada tahap integrasi.",
             11f, muted, false
         ))
 
         content.addView(lotCard)
-        space(content, 16)
+        space(content, 15)
 
-        // ================= CONNECTION =================
+        // ================= MT5 CONNECTION =================
 
         val connectionCard = card()
 
         connectionCard.addView(label(
-            "MT5 CONNECTION",
-            15f, darkBlue, true
+            "MT5 Connection",
+            16f, textDark, true
+        ))
+
+        space(connectionCard, 5)
+
+        connectionCard.addView(label(
+            "STATUS: NOT CONNECTED",
+            12f, red, true
         ))
 
         connectionCard.addView(label(
-            "● NOT CONNECTED",
-            13f, red, true
-        ))
-
-        connectionCard.addView(label(
-            "Hubungkan akun MT5 untuk mengaktifkan monitoring.",
+            "Hubungkan akun MetaTrader 5 untuk memulai monitoring.",
             12f, muted, false
         ))
 
         content.addView(connectionCard)
-        space(content, 16)
+        space(content, 18)
 
         // ================= MANAGEMENT CENTER =================
 
         content.addView(label(
-            "MANAGEMENT CENTER",
-            16f, darkBlue, true
+            "Management Center",
+            18f, textDark, true
         ))
 
-        space(content, 10)
+        content.addView(label(
+            "Akses seluruh fitur CRAFT ENGINE",
+            12f, muted, false
+        ))
+
+        space(content, 12)
 
         val features = listOf(
-            "📊" to "Dashboard",
-            "⚙️" to "EA Control",
-            "🔐" to "License",
-            "📈" to "Trading History"
+            "Dashboard",
+            "EA Control",
+            "License",
+            "Trading History"
         )
 
         for (i in features.indices step 2) {
@@ -506,8 +573,7 @@ class MainActivity : Activity() {
             }
 
             row.addView(featureCard(
-                features[i].first,
-                features[i].second
+                features[i]
             ), weight())
 
             row.addView(spaceView(10),
@@ -515,8 +581,7 @@ class MainActivity : Activity() {
 
             if (i + 1 < features.size) {
                 row.addView(featureCard(
-                    features[i + 1].first,
-                    features[i + 1].second
+                    features[i + 1]
                 ), weight())
             }
 
@@ -524,11 +589,11 @@ class MainActivity : Activity() {
             space(content, 10)
         }
 
-        // ================= FOOTER =================
+        space(content, 15)
 
         content.addView(label(
             "CRAFT TRADER COMMUNITY",
-            11f, blue, true
+            11f, muted, true
         ).apply {
             gravity = Gravity.CENTER
         })
@@ -536,9 +601,10 @@ class MainActivity : Activity() {
         scroll.addView(content)
         root.addView(scroll)
 
-        // Navigasi bawah akan ditambahkan di bagian 3
         setContentView(root)
     }
+
+    // BAGIAN 3 AKAN MELENGKAPI KOMPONEN PENDUKUNG
     // ================= COMPONENTS =================
 
     private fun label(
@@ -551,20 +617,24 @@ class MainActivity : Activity() {
             this.text = text
             textSize = size
             setTextColor(color)
-            typeface = if (bold)
+
+            typeface = if (bold) {
                 Typeface.DEFAULT_BOLD
-            else
+            } else {
                 Typeface.DEFAULT
+            }
 
             setPadding(0, 5, 0, 5)
         }
     }
 
+    // ================= CARD =================
+
     private fun card(): LinearLayout {
         return LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(17, 16, 17, 16)
-            background = rounded(white, 16)
+            background = rounded(white, 15)
         }
     }
 
@@ -575,32 +645,63 @@ class MainActivity : Activity() {
         val box = card()
 
         box.addView(label(
-            title, 10f, muted, true
+            title,
+            10f,
+            muted,
+            true
         ))
 
         box.addView(label(
-            value, 22f, blue, true
+            value,
+            22f,
+            navy,
+            true
         ))
 
         return box
     }
 
+    // ================= FEATURE MENU =================
+
     private fun featureCard(
-        emoji: String,
         title: String
     ): LinearLayout {
         val box = card()
 
-        box.minimumHeight = 85
+        box.minimumHeight = 82
         box.gravity = Gravity.CENTER_VERTICAL
 
         box.addView(label(
-            emoji, 23f, blue, false
+            title,
+            14f,
+            textDark,
+            true
         ))
 
         box.addView(label(
-            title, 13f, darkBlue, true
+            "Buka menu",
+            10f,
+            muted,
+            false
         ))
+
+        box.isClickable = true
+        box.isFocusable = true
+
+        box.setOnClickListener {
+            when (title) {
+                "Dashboard" -> showDashboard()
+
+                "EA Control" ->
+                    toast("Pengaturan EA tersedia di Dashboard")
+
+                "License" ->
+                    toast("Informasi lisensi belum dihubungkan")
+
+                "Trading History" ->
+                    toast("Riwayat trading menunggu data MT5")
+            }
+        }
 
         return box
     }
@@ -614,7 +715,10 @@ class MainActivity : Activity() {
         return GradientDrawable().apply {
             setColor(color)
             cornerRadius = radius.toFloat()
-            setStroke(1, Color.rgb(225, 232, 243))
+            setStroke(
+                1,
+                Color.rgb(228, 234, 243)
+            )
         }
     }
 
@@ -622,7 +726,9 @@ class MainActivity : Activity() {
 
     private fun weight(): LinearLayout.LayoutParams {
         return LinearLayout.LayoutParams(
-            0, -2, 1f
+            0,
+            -2,
+            1f
         )
     }
 
@@ -630,7 +736,8 @@ class MainActivity : Activity() {
         height: Int
     ): LinearLayout.LayoutParams {
         return LinearLayout.LayoutParams(
-            -1, height
+            -1,
+            height
         )
     }
 
@@ -646,7 +753,8 @@ class MainActivity : Activity() {
     ): TextView {
         return TextView(this).apply {
             layoutParams = LinearLayout.LayoutParams(
-                1, height
+                1,
+                height
             )
         }
     }
