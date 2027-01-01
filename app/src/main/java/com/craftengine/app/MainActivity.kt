@@ -85,7 +85,6 @@ class MainActivity : Activity() {
         val telegramId = EditText(this).apply {
             hint = "Masukkan Telegram ID"
             textSize = 14f
-            singleLine = true
             inputType = 2
             setPadding(14, 12, 14, 12)
             background = rounded(lightBlue, 10)
@@ -101,7 +100,6 @@ class MainActivity : Activity() {
         val verificationCode = EditText(this).apply {
             hint = "Masukkan kode dari bot Telegram"
             textSize = 14f
-            singleLine = true
             inputType = 2
             setPadding(14, 12, 14, 12)
             background = rounded(lightBlue, 10)
