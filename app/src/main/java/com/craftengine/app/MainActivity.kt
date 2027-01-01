@@ -189,8 +189,9 @@ class MainActivity : Activity() {
         }
 
         val logo = ImageView(this).apply {
-            setImageResource(R.drawable.craft_logo)
-            scaleType = ImageView.ScaleType.FIT_CENTER
+    setImageResource(R.mipmap.ic_launcher)
+    scaleType = ImageView.ScaleType.FIT_CENTER
+    adjustViewBounds = true
         }
 
         content.addView(logo, LinearLayout.LayoutParams(-1, 130))
