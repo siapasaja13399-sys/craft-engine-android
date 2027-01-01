@@ -4,9 +4,11 @@
     <uses-permission android:name="android.permission.INTERNET"/>
 
     <application
-        android:allowBackup="false"
-        android:label="CRAFT ENGINE"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+    android:allowBackup="false"
+    android:label="CRAFT ENGINE"
+    android:icon="@drawable/craft_logo"
+    android:roundIcon="@drawable/craft_logo"
+    android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <activity
             android:name="com.craftengine.app.MainActivity"
