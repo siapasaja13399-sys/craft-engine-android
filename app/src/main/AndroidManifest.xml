@@ -6,8 +6,8 @@
     <application
     android:allowBackup="false"
     android:label="CRAFT ENGINE"
-    android:icon="@drawable/craft_logo"
-    android:roundIcon="@drawable/craft_logo"
+    android:icon="@mipmap/ic_launcher"
+    android:roundIcon="@mipmap/ic_launcher"
     android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <activity
