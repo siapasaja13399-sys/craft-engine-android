@@ -26,6 +26,22 @@ jobs:
         with:
           gradle-version: 8.9
 
+      
+      - name: Validate Android Manifest
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          file = Path("app/src/main/AndroidManifest.xml")
+          print("File exists:", file.exists())
+          print("File bytes:", repr(file.read_bytes()[:30]))
+
+          ET.parse(file)
+          print("ANDROID MANIFEST XML VALID")
+          PY
+          
+
       - name: Build APK
         run: gradle assembleDebug --stacktrace
 
