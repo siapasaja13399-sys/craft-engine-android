@@ -20,7 +20,7 @@ class MainActivity : Activity() {
     private val textDark = Color.rgb(35, 48, 68)
     private val muted = Color.rgb(119, 132, 151)
     private val green = Color.rgb(35, 145, 105)
-    private val red = Color.rgb(190,  seventy, 70)
+    private val red = Color.rgb(190, 70, 70)
 
     private val prefs by lazy {
         getSharedPreferences("craft_settings", MODE_PRIVATE)
